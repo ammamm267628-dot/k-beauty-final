@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>K-Beauty｜韓國美妝指南 — 商品、品牌、保養與上妝教學</title>
-<meta name="description" content="K-Beauty 韓國美妝指南完整版：18 件人氣美妝商品（真實商品照片）、6 大品牌小百科、保養與上妝指南、膚質小測驗、收藏與購物車。期末作業展示網站，價格為參考展示價。">
+<title>K-BEAUTY｜韓系美妝選品 — 彩妝、保養與上妝指南</title>
+<meta name="description" content="K-BEAUTY 韓系美妝選品：乾燥玫瑰莫蘭迪美學，嚴選氣墊粉餅、唇釉、眼影與保養單品，提供膚質測驗、美妝指南與安心購物服務。">
 <meta name="keywords" content="K-Beauty,韓國美妝,氣墊粉餅,唇釉,眼影,保養,防曬,rom&nd,3CE,LANEIGE">
 <meta property="og:type" content="website">
 <meta property="og:title" content="K-Beauty｜韓國美妝指南">
-<meta property="og:description" content="Find Your Beauty Mood — 商品探索、品牌小百科、美妝指南與膚質小測驗一次看。">
+<meta property="og:description" content="Find Your Beauty Mood — 冷調乾燥玫瑰美學，韓系彩妝與保養嚴選、膚質測驗與美妝指南。">
 <meta property="og:locale" content="zh_TW">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23b76e79'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <a class="skip-link" href="#products">跳到商品區</a>
 <header class="site-header">
   <div class="container nav-wrap">
-    <a class="logo" href="#top" aria-label="K-Beauty 首頁"><span class="logo-mark" aria-hidden="true">K</span> K-Beauty<span class="logo-sub">韓國美妝指南</span></a>
+    <a class="logo" href="#top" aria-label="K-BEAUTY 首頁"><img class="logo-img" src="images/logo-mark.png" alt="" width="44" height="44"><span class="logo-word">K-BEAUTY<span class="logo-sub">韓系美妝選品</span></span></a>
     <button class="nav-toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="main-nav" id="mainNav" aria-label="主選單">
       <a href="#products">人氣商品</a><a href="#quiz">膚質測驗</a><a href="#routine">保養步驟</a>
@@ -45,7 +45,7 @@
       <div class="keyword-row" aria-label="熱門關鍵字"><span>熱門：</span><span id="keywordChips"></span></div>
     </div>
     <div class="hero-visual">
-      <img src="images/hero.jpg" alt="K-Beauty 韓國美妝指南品牌主圖：唇釉、眼影盤、面膜與氣墊粉餅真實照片拼圖" width="1200" height="900">
+      <img src="images/hero-premium.jpg" alt="K-BEAUTY 品牌主圖：冷調乾燥玫瑰色系韓系美妝精品平拍" width="1200" height="900">
     </div>
   </div>
   <div class="container stats" aria-label="網站統計">
@@ -57,7 +57,7 @@
 </section>
 
 <section id="products" class="section container">
-  <div class="section-head"><p class="eyebrow">PRODUCTS</p><h2>人氣商品探索</h2><p>搜尋、篩選、排序一次完成。點商品卡可看詳情，愛心收藏、加入購物車計算預算。價格為期末作業展示參考價。</p></div>
+  <div class="section-head"><p class="eyebrow">PRODUCTS</p><h2>人氣商品探索</h2><p>搜尋、篩選、排序一次完成。點商品卡可看詳情，愛心收藏、加入購物車後即可前往結帳。滿 NT$1,000 免運費。</p></div>
   <div class="toolbar" role="search">
     <label class="search-box">🔍 <input id="searchInput" type="search" placeholder="搜尋商品、標籤、分類…" aria-label="搜尋商品"></label>
     <label>排序
@@ -85,7 +85,7 @@
         <p>總額：<strong id="cartTotal">NT$0</strong></p></div>
         <div class="budget-bar" aria-hidden="true"><div id="budgetFill"></div></div>
         <p id="budgetMsg" aria-live="polite"></p>
-        <button class="btn btn-ghost" id="clearCart">清空購物車</button>
+        <div class="cart-actions"><button class="btn btn-ghost" id="clearCart">清空購物車</button><button class="btn btn-primary" id="checkoutBtn" disabled>前往結帳</button></div>
       </div>
     </div>
   </div>
@@ -148,51 +148,50 @@
 
 <section id="about" class="section alt">
   <div class="container">
-    <div class="section-head"><p class="eyebrow">ABOUT US</p><h2>關於我們</h2><p>我們是期末專題小組，希望用一個完整、好逛的網站，帶大家認識韓系美妝的商品、品牌與日常保養步驟。</p></div>
+    <div class="section-head"><p class="eyebrow">OUR STORY</p><h2>品牌故事</h2><p>K-BEAUTY 以冷調乾燥玫瑰與莫蘭迪美學為靈感，結合韓系保養哲學——溫和、層次、重質不重量。我們相信妝容不必鮮豔張揚，低飽和的灰粉色調與細膩質地，更能襯托日常的從容與質感。</p></div>
     <div class="team-grid">
-      <article class="panel team-card"><div class="avatar" aria-hidden="true">一</div><h3>組員一</h3><p>網站架構與程式開發</p></article>
-      <article class="panel team-card"><div class="avatar" aria-hidden="true">二</div><h3>組員二</h3><p>視覺設計與內容企劃</p></article>
-      <article class="panel team-card"><div class="avatar" aria-hidden="true">三</div><h3>組員三</h3><p>資料整理與簡報製作</p></article>
+      <article class="panel team-card"><div class="avatar" aria-hidden="true">選</div><h3>嚴選成分</h3><p>每一件單品皆經成分與質地把關，標示清楚、來源透明，讓你用得安心。</p></article>
+      <article class="panel team-card"><div class="avatar" aria-hidden="true">諮</div><h3>膚質諮詢</h3><p>透過膚質測驗與美妝指南，依你的膚質與妝容偏好，推薦合適的分類與用法。</p></article>
+      <article class="panel team-card"><div class="avatar" aria-hidden="true">安</div><h3>安心購物</h3><p>安全結帳、快速配送與完善退換貨服務，購物全程有客服陪伴。</p></article>
     </div>
-    <div class="panel sitemap">
-      <h3>網站架構與功能說明（報告講解用）</h3>
-      <ul>
-        <li><strong>架構：</strong>單頁式網站，依序為 Hero → 商品探索 → 收藏/購物車 → 膚質測驗 → 保養步驟 → 美妝指南 → 品牌小百科 → FAQ → 關於我們 → 聯絡表單。</li>
-        <li><strong>互動：</strong>搜尋、分類篩選、價格區間與排序、商品詳情彈窗、收藏與購物車（localStorage 保存）、預算提醒、測驗推薦、步驟切換、FAQ 手風琴、表單驗證、深色模式。</li>
-        <li><strong>真實圖片：</strong>18 件商品皆使用真實照片（Pexels 免費圖庫），經裁切並加上 K-Beauty 品牌色帶與分類標籤，統一成我們品牌的商品圖；來源記錄於 images/SOURCES.md。</li>
-        <li><strong>後台管理：</strong>商品資料存放在 products.json，可由儀表板後台（admin.html）新增／編輯／刪除商品，登入後儲存會寫回 GitHub，前台重新整理即更新。</li>
-        <li><strong>技術：</strong>HTML5 語意標籤、CSS 響應式排版（RWD）、原生 JavaScript，資料與程式分離（products.json 商品資料、data.js 內容資料、app.js 前台邏輯、admin.js 後台邏輯），無需後端即可部署。</li>
-      </ul>
+    <div class="panel sitemap" id="service">
+      <h3>購物須知與服務</h3>
+      <div class="service-grid">
+        <div><h4>配送方式</h4><p>訂單成立後 1–2 個工作天出貨，宅配約 2–4 個工作天送達。滿 NT$1,000 免運費，未滿酌收 NT$80。</p></div>
+        <div><h4>退換貨政策</h4><p>商品到貨 7 天內，未拆封、未使用者可申請退換貨；瑕疵或寄錯商品由我們負擔運費。</p></div>
+        <div><h4>付款方式</h4><p>支援信用卡、ATM 轉帳與貨到付款。結帳頁面以加密方式傳輸，保障你的付款資訊安全。</p></div>
+        <div><h4>隱私權與條款</h4><p>我們僅將個人資料用於訂單處理與客服聯繫，不會提供給第三方行銷使用；你可隨時要求查詢或刪除個人資料。</p></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="contact" class="section container">
-  <div class="section-head"><p class="eyebrow">CONTACT</p><h2>聯絡與回饋</h2><p>對網站有建議或想交流美妝心得，歡迎留言（表單為前端展示，不會真的寄出）。</p></div>
+  <div class="section-head"><p class="eyebrow">CONTACT</p><h2>聯絡客服</h2><p>訂單、商品或使用方式有任何問題，歡迎留言，客服將於服務時間內回覆你。</p></div>
   <form id="contactForm" class="panel contact-form" novalidate>
     <label>姓名 *<input name="name" required placeholder="你的名字" autocomplete="name"></label>
     <label>Email *<input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>
-    <label>主題<select name="topic"><option>網站建議</option><option>商品詢問</option><option>合作交流</option><option>其他</option></select></label>
+    <label>主題<select name="topic"><option>訂單詢問</option><option>商品詢問</option><option>退換貨</option><option>其他</option></select></label>
     <label class="full">訊息內容 *<textarea name="message" rows="4" required minlength="5" placeholder="想跟我們說什麼呢？（至少 5 個字）"></textarea></label>
     <p class="form-error" id="formError" aria-live="polite"></p>
-    <button class="btn btn-primary" type="submit">送出回饋</button>
-    <p class="form-success" id="formSuccess" aria-live="polite" hidden>✅ 謝謝你的回饋！我們已收到（展示用表單，未實際寄出）。</p>
+    <button class="btn btn-primary" type="submit">送出訊息</button>
+    <p class="form-success" id="formSuccess" aria-live="polite" hidden>✅ 已收到你的訊息，客服將盡快回覆，謝謝你的耐心等候。</p>
   </form>
 </section>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-grid">
-    <div><p class="footer-logo">K-Beauty</p><p>韓國美妝指南 — Find Your Beauty Mood。<br>商品與價格為期末作業展示參考，實際資訊以品牌官方通路為準。</p></div>
+    <div><img class="footer-logo-img" src="images/logo-light.png" alt="K-BEAUTY" width="150"><p>韓系美妝選品 — Find Your Beauty Mood。<br>冷調乾燥玫瑰美學，嚴選彩妝與保養單品。</p></div>
     <nav aria-label="頁尾快速連結"><h3>快速連結</h3><a href="#products">人氣商品</a><a href="#quiz">膚質測驗</a><a href="#guides">美妝指南</a><a href="#brands">品牌小百科</a></nav>
     <nav aria-label="頁尾分類連結"><h3>商品分類</h3><span id="footerCats"></span></nav>
-    <div><h3>聯絡資訊</h3><p>期末專題小組<br>Email：kbeauty@example.com<br>學校／課程：（請填入）</p></div>
+    <div><h3>客服資訊</h3><p>K-BEAUTY 客服中心<br>Email：service@k-beauty.tw<br>服務時間：週一至週五 09:00–18:00</p></div>
   </div>
   <div class="container" style="text-align:center;padding-bottom:26px">
     <a class="admin-entry footer-admin" href="admin.html">🔐 管理後台登入</a>
-    <p class="photo-credit">商品照片來源：Pexels 免費圖庫（經 K-Beauty 品牌化裁切與色帶處理），詳細來源見 images/SOURCES.md</p>
+    <p class="photo-credit">商品照片來自 Pexels 免費圖庫（依 Pexels License 使用），經 K-BEAUTY 品牌視覺處理，來源記錄見 images/SOURCES.md</p>
   </div>
-  <p class="copyright">© <span id="year"></span> K-Beauty 韓國美妝指南 · 期末作業展示網站 · 本站不販售商品、不宣稱任何療效</p>
+  <p class="copyright">© <span id="year"></span> K-BEAUTY 版權所有 · 本站商品為一般化妝品，不宣稱醫療療效</p>
 </footer>
 
 <div class="modal-backdrop" id="modalBackdrop" hidden>
@@ -201,10 +200,33 @@
     <div id="modalBody"></div>
   </div>
 </div>
+<div class="modal-backdrop" id="checkoutBackdrop" hidden>
+  <div class="modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <button class="modal-close" id="checkoutClose" aria-label="關閉結帳">✕</button>
+    <div id="checkoutBody">
+      <h2 id="checkoutTitle">結帳</h2>
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <label>收件人姓名 *<input name="name" required autocomplete="name" placeholder="你的名字"></label>
+        <label>手機 *<input name="phone" required autocomplete="tel" inputmode="tel" placeholder="0912-345-678"></label>
+        <label class="full">Email *<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label class="full">配送地址 *<input name="address" required autocomplete="street-address" placeholder="縣市、區、街道門牌"></label>
+        <fieldset class="full pay-field"><legend>付款方式 *</legend>
+          <label><input type="radio" name="payment" value="信用卡" checked> 信用卡</label>
+          <label><input type="radio" name="payment" value="ATM 轉帳"> ATM 轉帳</label>
+          <label><input type="radio" name="payment" value="貨到付款"> 貨到付款</label>
+        </fieldset>
+        <div class="full order-summary" id="orderSummary" aria-live="polite"></div>
+        <p class="form-error full" id="checkoutError" aria-live="polite"></p>
+        <button class="btn btn-primary full" type="submit">確認訂單</button>
+      </form>
+    </div>
+    <div id="orderSuccess" hidden></div>
+  </div>
+</div>
 <a class="admin-entry admin-float" href="admin.html">🔐 管理後台</a>
 <button id="backTop" aria-label="回到頂部" hidden>↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script src="data.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="data.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

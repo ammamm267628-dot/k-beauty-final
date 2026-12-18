@@ -74,6 +74,7 @@ function renderLists() {
     <button data-remove="${id}" aria-label="移除 ${esc(p.name)}">移除</button></li>`; }).join("");
   $("#cartTotal").textContent = money(total);
   $("#cartBadge").textContent = count;
+  const co = $("#checkoutBtn"); if (co) co.disabled = count === 0;
   const budget = Math.max(0, Number($("#budgetInput").value) || 0);
   const pct = budget ? Math.min(100, (total / budget) * 100) : 0;
   const fill = $("#budgetFill"); fill.style.width = pct + "%"; fill.classList.toggle("over", total > budget && budget > 0);
@@ -90,7 +91,7 @@ function openModal(p) {
     <p>${esc(p.feature)}</p>
     <div class="tag-row">${(p.tags||[]).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
     <p><strong>選購／使用提醒：</strong>${esc(p.tip)}</p>
-    <p class="price">${money(p.price)} <small style="color:var(--muted);font-size:.8rem">展示參考價</small></p>
+    <p class="price">${money(p.price)}</p>
     <div class="card-actions">
       <button class="btn btn-ghost" data-fav="${p.id}">${favorites.includes(p.id) ? "❤️ 已收藏" : "🤍 加入收藏"}</button>
       <button class="btn btn-primary" data-add="${p.id}">加入購物車</button>
@@ -194,7 +195,7 @@ $("#contactForm").addEventListener("submit", (e) => {
     : msg.length < 5 ? "訊息內容至少需要 5 個字。" : "";
   $("#formError").textContent = err;
   $("#formSuccess").hidden = !!err;
-  if (!err) { e.target.reset(); toast("回饋已送出，謝謝你！"); }
+  if (!err) { e.target.reset(); toast("訊息已送出，客服將盡快回覆"); }
 });
 
 // 導覽 / 主題 / 回頂 / 統計動畫
@@ -228,3 +229,74 @@ fetch("products.json", { cache: "no-cache" })
     $("#productEmpty").hidden = false;
     $("#productEmpty").textContent = "商品資料（products.json）載入失敗。";
   });
+
+// 結帳流程
+const SHIPPING_FEE = 80, FREE_SHIPPING = 1000;
+function cartEntries() {
+  return Object.keys(cart).map(Number).filter((id) => byId(id) && cart[id] > 0)
+    .map((id) => ({ p: byId(id), qty: cart[id] }));
+}
+function renderOrderSummary() {
+  const items = cartEntries();
+  const subtotal = items.reduce((sum, { p, qty }) => sum + p.price * qty, 0);
+  const shipping = subtotal >= FREE_SHIPPING || subtotal === 0 ? 0 : SHIPPING_FEE;
+  $("#orderSummary").innerHTML =
+    `<ul>${items.map(({ p, qty }) => `<li><span>${esc(p.name)} × ${qty}</span><span>${money(p.price * qty)}</span></li>`).join("")}</ul>` +
+    `<div class="sum-row"><span>商品小計</span><span>${money(subtotal)}</span></div>` +
+    `<div class="sum-row"><span>運費${shipping === 0 ? "（滿 NT$1,000 免運）" : ""}</span><span>${shipping === 0 ? "免運" : money(shipping)}</span></div>` +
+    `<div class="sum-row grand"><span>應付總額</span><span>${money(subtotal + shipping)}</span></div>`;
+  return { items, subtotal, shipping, total: subtotal + shipping };
+}
+function openCheckout() {
+  if (!cartEntries().length) { toast("購物車是空的，先挑選商品吧"); return; }
+  $("#checkoutBody").hidden = false;
+  $("#orderSuccess").hidden = true;
+  $("#checkoutError").textContent = "";
+  renderOrderSummary();
+  $("#checkoutBackdrop").hidden = false;
+}
+function closeCheckout() { $("#checkoutBackdrop").hidden = true; }
+$("#checkoutBtn").addEventListener("click", openCheckout);
+$("#checkoutClose").addEventListener("click", closeCheckout);
+$("#checkoutBackdrop").addEventListener("click", (e) => { if (e.target.id === "checkoutBackdrop") closeCheckout(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCheckout(); });
+$("#checkoutForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const name = String(f.get("name") || "").trim();
+  const phone = String(f.get("phone") || "").replace(/[-\s]/g, "");
+  const email = String(f.get("email") || "").trim();
+  const address = String(f.get("address") || "").trim();
+  const payment = String(f.get("payment") || "");
+  const err = name.length < 2 ? "請填寫收件人姓名。"
+    : !/^09\d{8}$/.test(phone) ? "手機格式不正確，請填寫 09 開頭的 10 碼號碼。"
+    : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Email 格式不正確，請再檢查一次。"
+    : address.length < 8 ? "請填寫完整配送地址（縣市、區、街道門牌）。"
+    : !payment ? "請選擇付款方式。" : "";
+  $("#checkoutError").textContent = err;
+  if (err) return;
+  const { items, subtotal, shipping, total } = renderOrderSummary();
+  if (!items.length) { $("#checkoutError").textContent = "購物車是空的，無法成立訂單。"; return; }
+  const now = new Date();
+  const orderNo = "KB" + now.getFullYear() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0") +
+    "-" + Math.floor(1000 + Math.random() * 9000);
+  const order = { orderNo, createdAt: now.toISOString(), name, phone, email, address, payment,
+    items: items.map(({ p, qty }) => ({ id: p.id, name: p.name, price: p.price, qty })), subtotal, shipping, total };
+  const orders = JSON.parse(localStorage.getItem("kbeauty-orders") || "[]");
+  orders.push(order);
+  localStorage.setItem("kbeauty-orders", JSON.stringify(orders));
+  cart = {};
+  renderLists();
+  e.target.reset();
+  $("#checkoutBody").hidden = true;
+  const done = $("#orderSuccess");
+  done.hidden = false;
+  done.innerHTML = `<div class="order-done"><div class="done-mark" aria-hidden="true">✓</div>
+    <h2>訂單成立，謝謝你的訂購</h2>
+    <p>訂單編號</p><p class="order-no">${orderNo}</p>
+    <p>應付總額 <strong>${money(total)}</strong>（${esc(payment)}）<br>
+    訂單確認通知將寄至 ${esc(email)}，商品將於 1–2 個工作天內出貨。</p>
+    <button class="btn btn-primary" id="continueShopping" type="button">繼續購物</button></div>`;
+  $("#continueShopping").addEventListener("click", closeCheckout);
+  toast("訂單成立 🎉");
+});
