@@ -1,9 +1,9 @@
-# K-BEAUTY｜韓系美妝選品
+# K-Beauty｜韓系美妝選品
 
 正規品牌電商網站：冷調莫蘭迪乾燥玫瑰美學（灰粉 mauve、深灰玫瑰木、冷香檳點綴），18 件嚴選彩妝與保養單品、精品感商品圖與專屬 Logo、購物車與結帳流程、膚質測驗、美妝指南、品牌小百科與後台儀表板。純 HTML/CSS/JavaScript，部署於 GitHub Pages。
 
-- 前台：https://ammamm267628-dot.github.io/k-beauty-final/?v=7
-- 後台：https://ammamm267628-dot.github.io/k-beauty-final/admin.html?v=7
+- 前台：https://ammamm267628-dot.github.io/k-beauty-final/?v=8
+- 後台：https://ammamm267628-dot.github.io/k-beauty-final/admin.html?v=8
 - Repo：ammamm267628-dot/k-beauty-final（main / root）
 
 ## 檔案結構
@@ -21,7 +21,7 @@ k-beauty-complete/
 └── README.md
 ```
 
-商品圖為 Pexels 免費圖庫真實照片（依 Pexels License 使用），統一裁切 1200×900、冷調莫蘭迪乾燥玫瑰調色，K-BEAUTY 專屬 Logo（襯線 K＋金色細圈＋玫瑰花瓣）直接合成於產品包裝表面。來源與授權記錄見 `images/SOURCES.md`。
+商品圖為 Pexels 免費圖庫真實照片（依 Pexels License 使用），統一裁切 1200×900、冷調莫蘭迪乾燥玫瑰調色，完整「K-Beauty」襯線字樣 Logo 直接合成於產品包裝表面（包裝上無其他可讀英文）。來源與授權記錄見 `images/SOURCES.md`。
 
 ## 功能
 

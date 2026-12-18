@@ -119,12 +119,7 @@ input,select,textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--bo
 .modal-visual img{width:100%;height:100%;object-fit:cover;display:block}
 img.img-missing{opacity:.25}
 .hero-visual img{width:100%;height:auto;display:block;border-radius:24px;box-shadow:var(--shadow)}
-.admin-entry{background:linear-gradient(135deg,#6e5058,#5f454d)!important;color:#f6f2f1!important;border:1px solid #b8a88f!important;box-shadow:0 6px 18px rgba(95,69,77,.28);font-weight:800;text-decoration:none}
-.nav-admin{border-radius:12px;padding:7px 13px;font-size:.95rem;white-space:nowrap}
-.footer-admin{display:inline-block;margin-top:14px;border-radius:99px;padding:13px 26px;font-size:1.02rem}
-.admin-float{position:fixed;right:20px;bottom:82px;z-index:60;border-radius:99px;padding:12px 20px;box-shadow:var(--shadow)}
 .photo-credit{font-size:.85rem;color:#cdb2b8}
-@media(max-width:760px){.admin-float{bottom:80px;padding:10px 16px;font-size:.92rem}}
 [data-theme="dark"] .badge{color:#33282c}
 ::selection{background:#d9c3c7;color:#3a3033}
 [data-theme="dark"] ::selection{background:#5f454d;color:#f6f2f1}
@@ -156,3 +151,6 @@ img.img-missing{opacity:.25}
 .order-done .done-mark{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--pink-soft);color:var(--pink-dark);font-size:2rem}
 .order-done .order-no{font-size:1.25rem;font-weight:900;letter-spacing:.06em;color:var(--pink-dark)}
 @media(max-width:560px){.checkout-form{grid-template-columns:1fr}}
+
+.admin-login{color:inherit;text-decoration:none;font-size:.85em;opacity:.75}
+.admin-login:hover{text-decoration:underline;opacity:1}
