@@ -1,6 +1,6 @@
 # K-Beauty｜韓國美妝指南（完整版期末作業網站）
 
-由原 Netlify 版（comforting-chimera-2e521e）升級的完整版靜態網站：保留粉嫩韓系美學與 Find Your Beauty Mood 主題，擴充為可搜尋、可篩選、可收藏、可計算預算的完整成品。純 HTML/CSS/JavaScript，不需後端、不需安裝套件。
+由原 Netlify 版（comforting-chimera-2e521e）升級的完整版靜態網站：採用低飽和、有質感的玫瑰粉色系（奶油米白、乾燥玫瑰、深玫瑰木與少量金色點綴）韓系美學與 Find Your Beauty Mood 主題，擴充為可搜尋、可篩選、可收藏、可計算預算的完整成品。純 HTML/CSS/JavaScript，不需後端、不需安裝套件。
 
 ## 檔案結構
 
@@ -9,7 +9,7 @@ k-beauty-complete/
 ├── index.html      # 前台頁面（Hero、商品、清單、測驗、步驟、指南、品牌、FAQ、關於、聯絡、頁尾）
 ├── admin.html      # 後台儀表板（統計卡片、圖表、商品管理表格）
 ├── admin.js        # 後台邏輯（token 登入、商品 CRUD、寫回 GitHub）
-├── styles.css      # 全部樣式（韓系粉色系、深色模式、RWD 手機版）
+├── styles.css      # 全部樣式（質感玫瑰粉色系、深色模式、RWD 手機版）
 ├── products.json   # 商品資料（18 件，含圖片路徑/庫存/人氣，前台 fetch 載入、後台編輯）
 ├── data.js         # 內容資料：分類、6 個品牌、6 篇指南、5 則 FAQ、熱門關鍵字
 ├── app.js          # 前台互動（搜尋/篩選/排序/彈窗/收藏/購物車/測驗/表單驗證等）

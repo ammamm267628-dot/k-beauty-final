@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <title>K-Beauty 管理後台｜儀表板</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ff8fab'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23b76e79'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=4">
 <style>
 .admin-wrap{max-width:1180px;margin:0 auto;padding:24px 20px 70px}
 .admin-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:18px}
 .admin-top h1{font-size:clamp(1.6rem,3.5vw,2.3rem);margin:0}
 .admin-top .spacer{flex:1}
-.warn{background:#fff3cd;border:2px solid #e0a800;color:#664d03;border-radius:14px;padding:14px 18px;font-weight:700;margin-bottom:18px}
-[data-theme="dark"] .warn{background:#3a2f10;color:#ffe08a}
+.warn{background:#f7ecd2;border:2px solid #c2a15c;color:#6b5320;border-radius:14px;padding:14px 18px;font-weight:700;margin-bottom:18px}
+[data-theme="dark"] .warn{background:#33291a;color:#ecd9a8}
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
 .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);text-align:center}
 .stat-card strong{display:block;font-size:1.9rem;color:var(--pink-dark)}
@@ -21,7 +21,7 @@
 .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
 .bar-row{display:grid;grid-template-columns:88px 1fr 64px;gap:10px;align-items:center;margin:9px 0;font-size:.92rem}
 .bar-track{background:var(--alt);border:1px solid var(--border);border-radius:99px;height:18px;overflow:hidden}
-.bar-fill{height:100%;background:linear-gradient(90deg,#ff8fab,#c9184a);border-radius:99px;min-width:2px}
+.bar-fill{height:100%;background:linear-gradient(90deg,#c98a94,#7f4350);border-radius:99px;min-width:2px}
 .hot-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .hot-list li{display:flex;gap:12px;align-items:center;border:1px solid var(--border);border-radius:12px;padding:8px 12px}
 .hot-list img{width:56px;height:42px;object-fit:cover;border-radius:8px}
@@ -38,10 +38,10 @@ th,td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:left;ve
 th{background:var(--alt);font-size:.88rem}
 td img{width:72px;height:54px;object-fit:cover;border-radius:9px;display:block}
 .pill{display:inline-block;border-radius:99px;padding:2px 11px;font-size:.78rem;font-weight:800}
-.pill-ok{background:#d3f9d8;color:#1a7f37}.pill-low{background:#fff3cd;color:#946200}.pill-out{background:#ffe3e3;color:#c92a2a}.pill-hot{background:#ffe0eb;color:#c9184a}
+.pill-ok{background:#e2ecdf;color:#4f7a58}.pill-low{background:#f7ecd2;color:#85651f}.pill-out{background:#f3dcd8;color:#a63d40}.pill-hot{background:#f0ded9;color:#7f4350}
 .row-btn{border:1px solid var(--border);background:var(--alt);border-radius:9px;padding:5px 12px;cursor:pointer;color:var(--text);font-weight:700;margin-right:6px}
 .row-btn[disabled]{opacity:.45;cursor:not-allowed}
-.row-btn.danger{color:#c92a2a}
+.row-btn.danger{color:#a63d40}
 .status-msg{font-weight:700;margin:12px 0;min-height:1.5em}
 .edit-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .edit-form label{font-weight:700;font-size:.92rem;display:flex;flex-direction:column;gap:6px}
@@ -49,7 +49,7 @@ td img{width:72px;height:54px;object-fit:cover;border-radius:9px;display:block}
 .edit-form .check{flex-direction:row;align-items:center;gap:8px}
 .edit-form input[type=checkbox]{width:auto;accent-color:var(--pink-dark)}
 #editPreview{width:100%;max-height:220px;object-fit:cover;border-radius:14px;border:1px solid var(--border)}
-.dirty-dot{color:#e63946;font-weight:900}
+.dirty-dot{color:#7f4350;font-weight:900}
 @media(max-width:860px){.dash-grid,.login-grid{grid-template-columns:1fr}.edit-form{grid-template-columns:1fr}}
 </style>
 </head>
@@ -163,7 +163,7 @@ td img{width:72px;height:54px;object-fit:cover;border-radius:9px;display:block}
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script src="data.js?v=3"></script>
-<script src="admin.js?v=3"></script>
+<script src="data.js?v=4"></script>
+<script src="admin.js?v=4"></script>
 </body>
 </html>
