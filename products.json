@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "name": "柔霧光感氣墊粉餅",
+    "cat": "底妝",
+    "brand": "韓系底妝風格",
+    "price": 680,
+    "rating": 4.8,
+    "reviews": 326,
+    "tags": [
+      "混合肌",
+      "柔霧光澤",
+      "日常妝"
+    ],
+    "feature": "輕拍上妝、妝感自然，適合想快速完成底妝的日常使用。",
+    "tip": "上妝前先做好保濕；粉撲少量多次輕拍，避免一次沾太多。",
+    "hot": true,
+    "featured": true,
+    "stock": 42,
+    "image": "images/product-01.jpg"
+  },
+  {
+    "id": 2,
+    "name": "水潤透亮粉底液",
+    "cat": "底妝",
+    "brand": "水光底妝風格",
+    "price": 720,
+    "rating": 4.6,
+    "reviews": 214,
+    "tags": [
+      "乾肌",
+      "水潤光澤",
+      "薄透妝感"
+    ],
+    "feature": "質地偏水潤，適合打造透亮、不厚重的韓系水光肌。",
+    "tip": "用美妝蛋拍開更均勻；油肌建議局部定妝。",
+    "hot": false,
+    "featured": false,
+    "stock": 35,
+    "image": "images/product-02.jpg"
+  },
+  {
+    "id": 3,
+    "name": "日常保濕精華",
+    "cat": "保養",
+    "brand": "簡約保養風格",
+    "price": 890,
+    "rating": 4.9,
+    "reviews": 512,
+    "tags": [
+      "全膚質",
+      "保濕",
+      "日常保養"
+    ],
+    "feature": "日常保養步驟中的精華類型，適合在化妝水後、乳液前使用。",
+    "tip": "一次約 2–3 滴即可；新產品先在耳後或手腕小範圍試用。",
+    "hot": true,
+    "featured": true,
+    "stock": 58,
+    "image": "images/product-03.jpg"
+  },
+  {
+    "id": 4,
+    "name": "果汁透亮唇釉",
+    "cat": "唇彩",
+    "brand": "果汁唇彩風格",
+    "price": 420,
+    "rating": 4.7,
+    "reviews": 438,
+    "tags": [
+      "透亮唇",
+      "日常妝",
+      "顯氣色"
+    ],
+    "feature": "透亮果汁感唇色，適合日常淡妝與約會妝容。",
+    "tip": "先薄塗一層、抿開後再疊加中央，唇紋較不明顯。",
+    "hot": true,
+    "featured": true,
+    "stock": 64,
+    "image": "images/product-04.jpg"
+  },
+  {
+    "id": 5,
+    "name": "柔焦奶茶眼影盤",
+    "cat": "眼妝",
+    "brand": "奶茶眼妝風格",
+    "price": 590,
+    "rating": 4.8,
+    "reviews": 389,
+    "tags": [
+      "新手友善",
+      "奶茶色",
+      "日常眼妝"
+    ],
+    "feature": "低飽和奶茶配色，適合新手練習暈染與日常眼妝。",
+    "tip": "先用淺色打底、深色只放眼尾，少量多次暈染。",
+    "hot": true,
+    "featured": true,
+    "stock": 47,
+    "image": "images/product-05.jpg"
+  },
+  {
+    "id": 6,
+    "name": "蜜桃奶油腮紅",
+    "cat": "腮紅修容",
+    "brand": "蜜桃腮紅風格",
+    "price": 380,
+    "rating": 4.6,
+    "reviews": 267,
+    "tags": [
+      "蜜桃色",
+      "好氣色",
+      "日常妝"
+    ],
+    "feature": "柔和蜜桃色調，輕掃就能增加臉部氣色感。",
+    "tip": "微笑時掃在蘋果肌並往太陽穴暈開，不要下手太重。",
+    "hot": false,
+    "featured": false,
+    "stock": 39,
+    "image": "images/product-06.jpg"
+  },
+  {
+    "id": 7,
+    "name": "輕盈定妝蜜粉",
+    "cat": "底妝",
+    "brand": "定妝風格",
+    "price": 450,
+    "rating": 4.5,
+    "reviews": 198,
+    "tags": [
+      "油肌",
+      "混合肌",
+      "定妝"
+    ],
+    "feature": "幫助減少底妝油光感，適合 T 字部位局部定妝。",
+    "tip": "刷具沾粉後先敲掉餘粉，再輕壓出油部位。",
+    "hot": false,
+    "featured": false,
+    "stock": 28,
+    "image": "images/product-07.jpg"
+  },
+  {
+    "id": 8,
+    "name": "絲絨霧面唇膏",
+    "cat": "唇彩",
+    "brand": "霧面唇彩風格",
+    "price": 460,
+    "rating": 4.5,
+    "reviews": 231,
+    "tags": [
+      "霧面唇",
+      "秋冬妝",
+      "顯色"
+    ],
+    "feature": "絲絨霧面妝效，適合搭配簡約眼妝突出唇色。",
+    "tip": "上唇膏前先護唇並擦掉多餘油脂，顏色更服貼。",
+    "hot": false,
+    "featured": false,
+    "stock": 33,
+    "image": "images/product-08.jpg"
+  },
+  {
+    "id": 9,
+    "name": "纖長捲翹睫毛膏",
+    "cat": "眼妝",
+    "brand": "眼妝風格",
+    "price": 399,
+    "rating": 4.4,
+    "reviews": 176,
+    "tags": [
+      "纖長感",
+      "日常眼妝",
+      "新手友善"
+    ],
+    "feature": "刷頭設計適合日常使用，幫助睫毛看起來更整齊。",
+    "tip": "先夾睫毛再刷；刷頭在管口刮掉多餘膏體避免結塊。",
+    "hot": false,
+    "featured": false,
+    "stock": 26,
+    "image": "images/product-09.jpg"
+  },
+  {
+    "id": 10,
+    "name": "溫和胺基酸洗面乳",
+    "cat": "保養",
+    "brand": "溫和清潔風格",
+    "price": 350,
+    "rating": 4.7,
+    "reviews": 421,
+    "tags": [
+      "全膚質",
+      "清潔",
+      "日常保養"
+    ],
+    "feature": "日常清潔步驟的洗面產品類型，適合早晚使用。",
+    "tip": "先搓出泡沫再上臉，洗臉時間約 30–60 秒即可。",
+    "hot": false,
+    "featured": false,
+    "stock": 71,
+    "image": "images/product-10.jpg"
+  },
+  {
+    "id": 11,
+    "name": "清爽保濕化妝水",
+    "cat": "保養",
+    "brand": "清爽保養風格",
+    "price": 520,
+    "rating": 4.6,
+    "reviews": 305,
+    "tags": [
+      "混合肌",
+      "油肌",
+      "保濕"
+    ],
+    "feature": "潔面後第一步的化妝水類型，幫助後續保養更好推開。",
+    "tip": "可用手輕拍或化妝棉擦拭；乾肌可濕敷 2–3 分鐘。",
+    "hot": false,
+    "featured": false,
+    "stock": 44,
+    "image": "images/product-11.jpg"
+  },
+  {
+    "id": 12,
+    "name": "積雪草舒緩面膜",
+    "cat": "面膜",
+    "brand": "舒緩面膜風格",
+    "price": 299,
+    "rating": 4.6,
+    "reviews": 356,
+    "tags": [
+      "片狀面膜",
+      "晚間保養",
+      "放鬆"
+    ],
+    "feature": "片狀面膜適合晚間保養或重要場合前加強保濕感。",
+    "tip": "敷 10–15 分鐘即可，不要敷到全乾；剩餘精華輕拍吸收。",
+    "hot": false,
+    "featured": false,
+    "stock": 83,
+    "image": "images/product-12.jpg"
+  },
+  {
+    "id": 13,
+    "name": "保濕水凝膠眼膜",
+    "cat": "面膜",
+    "brand": "眼周保養風格",
+    "price": 340,
+    "rating": 4.3,
+    "reviews": 142,
+    "tags": [
+      "眼周",
+      "晚間保養",
+      "放鬆"
+    ],
+    "feature": "眼膜適合在晚間保養時使用，帶來清涼放鬆感。",
+    "tip": "避開眼睛與傷口；使用後可輕拍幫助吸收。",
+    "hot": false,
+    "featured": false,
+    "stock": 22,
+    "image": "images/product-13.jpg"
+  },
+  {
+    "id": 14,
+    "name": "自然修容粉餅",
+    "cat": "腮紅修容",
+    "brand": "修容風格",
+    "price": 430,
+    "rating": 4.4,
+    "reviews": 159,
+    "tags": [
+      "修容",
+      "立體感",
+      "日常妝"
+    ],
+    "feature": "低飽和修容色，適合在顴骨下方與下顎線輕掃。",
+    "tip": "選比膚色深 1–2 階的顏色，少量多次暈染。",
+    "hot": false,
+    "featured": false,
+    "stock": 19,
+    "image": "images/product-14.jpg"
+  },
+  {
+    "id": 15,
+    "name": "水光打亮粉",
+    "cat": "腮紅修容",
+    "brand": "打亮風格",
+    "price": 480,
+    "rating": 4.7,
+    "reviews": 244,
+    "tags": [
+      "水光感",
+      "打亮",
+      "約會妝"
+    ],
+    "feature": "細緻光澤感打亮，適合掃在顴骨、鼻樑與眼頭。",
+    "tip": "毛孔較明顯處少量使用，避免整臉都打亮。",
+    "hot": false,
+    "featured": false,
+    "stock": 31,
+    "image": "images/product-15.jpg"
+  },
+  {
+    "id": 16,
+    "name": "日常防曬乳 SPF50",
+    "cat": "保養",
+    "brand": "防曬風格",
+    "price": 550,
+    "rating": 4.8,
+    "reviews": 604,
+    "tags": [
+      "全膚質",
+      "防曬",
+      "晨間保養"
+    ],
+    "feature": "晨間保養最後一步的防曬類型，出門前不可省略。",
+    "tip": "臉部用量約一枚硬幣大小；長時間戶外活動需補擦。",
+    "hot": true,
+    "featured": true,
+    "stock": 96,
+    "image": "images/product-16.jpg"
+  },
+  {
+    "id": 17,
+    "name": "溫和卸妝水",
+    "cat": "保養",
+    "brand": "卸妝風格",
+    "price": 390,
+    "rating": 4.5,
+    "reviews": 287,
+    "tags": [
+      "卸妝",
+      "日常保養",
+      "淡妝"
+    ],
+    "feature": "適合卸除日常淡妝與防曬，作為晚間清潔第一步。",
+    "tip": "化妝棉濕敷數秒再輕擦，不要用力拉扯皮膚。",
+    "hot": false,
+    "featured": false,
+    "stock": 52,
+    "image": "images/product-17.jpg"
+  },
+  {
+    "id": 18,
+    "name": "臥蠶提亮眼影筆",
+    "cat": "眼妝",
+    "brand": "臥蠶妝風格",
+    "price": 320,
+    "rating": 4.4,
+    "reviews": 188,
+    "tags": [
+      "臥蠶妝",
+      "提亮",
+      "約會妝"
+    ],
+    "feature": "韓系臥蠶妝常用小物，幫助眼妝看起來更有精神。",
+    "tip": "只畫在下眼瞼前半段並暈開，線條不要太粗。",
+    "hot": false,
+    "featured": false,
+    "stock": 24,
+    "image": "images/product-18.jpg"
+  }
+]

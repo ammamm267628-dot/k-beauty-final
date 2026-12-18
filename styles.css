@@ -111,3 +111,17 @@ input,select,textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--bo
 .nav-toggle{display:block}.main-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--surface);padding:16px 22px;border-bottom:1px solid var(--border);gap:14px}
 .main-nav.open{display:flex}.logo-sub{display:none}.contact-form{grid-template-columns:1fr}.section{padding:46px 0}
 }
+
+/* 真實商品照片 + 後台入口（v3） */
+.card-visual{height:auto;aspect-ratio:4/3;overflow:hidden;background:var(--alt)}
+.card-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-visual{height:auto;aspect-ratio:4/3;overflow:hidden;border-radius:16px;margin-bottom:16px;background:var(--alt)}
+.modal-visual img{width:100%;height:100%;object-fit:cover;display:block}
+img.img-missing{opacity:.25}
+.hero-visual img{width:100%;height:auto;display:block;border-radius:24px;box-shadow:var(--shadow)}
+.admin-entry{background:linear-gradient(135deg,#ff6b35,#e63946)!important;color:#fff!important;border:none!important;font-weight:800;text-decoration:none}
+.nav-admin{border-radius:12px;padding:7px 13px;font-size:.95rem;white-space:nowrap}
+.footer-admin{display:inline-block;margin-top:14px;border-radius:99px;padding:13px 26px;font-size:1.02rem}
+.admin-float{position:fixed;right:20px;bottom:82px;z-index:60;border-radius:99px;padding:12px 20px;box-shadow:var(--shadow)}
+.photo-credit{font-size:.85rem;color:#e8b4c4}
+@media(max-width:760px){.admin-float{bottom:80px;padding:10px 16px;font-size:.92rem}}

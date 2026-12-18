@@ -1,7 +1,9 @@
 // K-Beauty 完整版互動邏輯
 const $ = (s) => document.querySelector(s);
 const money = (n) => "NT$" + n.toLocaleString("zh-TW");
+let PRODUCTS = []; // 由 products.json 載入（可由後台 admin.html 編輯）
 const byId = (id) => PRODUCTS.find((p) => p.id === id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let state = { cat: "全部", q: "", sort: "hot", maxPrice: 900 };
 let favorites = JSON.parse(localStorage.getItem("kbeauty-favs") || "[]");
 let cart = JSON.parse(localStorage.getItem("kbeauty-cart") || "{}"); // {id: qty}
@@ -14,26 +16,12 @@ function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.hidden = false;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 2200);
 }
-// 商品視覺：CSS 漸層 + SVG 圖示（不依賴外部圖片，避免破圖）
-const ICONS = {
-  cushion:'<ellipse cx="50" cy="62" rx="36" ry="15" fill="#fff" opacity=".85"/><ellipse cx="50" cy="56" rx="36" ry="15" fill="#fff"/><ellipse cx="50" cy="55" rx="24" ry="9" fill="#ffe5ec"/>',
-  bottle:'<rect x="36" y="30" width="28" height="52" rx="9" fill="#fff"/><rect x="44" y="16" width="12" height="16" rx="3" fill="#fff" opacity=".8"/><rect x="36" y="52" width="28" height="12" fill="#ffe5ec"/>',
-  drop:'<path d="M50 12 C50 12 26 44 26 62 a24 24 0 0 0 48 0 C74 44 50 12 50 12" fill="#fff"/><circle cx="42" cy="62" r="6" fill="#ffe5ec"/>',
-  lip:'<rect x="38" y="42" width="24" height="42" rx="8" fill="#fff"/><rect x="45" y="18" width="10" height="28" rx="4" fill="#fff" opacity=".85"/>',
-  lipstick:'<rect x="38" y="52" width="24" height="34" rx="5" fill="#fff"/><path d="M42 52 V30 q8-12 16 0 V52Z" fill="#fff" opacity=".85"/>',
-  palette:'<rect x="16" y="28" width="68" height="46" rx="10" fill="#fff"/><circle cx="34" cy="51" r="11" fill="#e8c39e"/><circle cx="55" cy="51" r="11" fill="#c68b59"/><circle cx="74" cy="51" r="8" fill="#8a5a3b"/>',
-  blush:'<circle cx="50" cy="52" r="32" fill="#fff"/><circle cx="50" cy="52" r="21" fill="#ffb3c6"/>',
-  powder:'<ellipse cx="50" cy="64" rx="34" ry="14" fill="#fff" opacity=".85"/><ellipse cx="50" cy="58" rx="34" ry="14" fill="#fff"/><circle cx="50" cy="34" r="13" fill="#fff" opacity=".9"/>',
-  mascara:'<rect x="42" y="44" width="16" height="42" rx="6" fill="#fff"/><rect x="46" y="14" width="8" height="32" rx="4" fill="#fff" opacity=".85"/>',
-  tube:'<path d="M34 24 h32 l4 58 a6 6 0 0 1-6 6 H36 a6 6 0 0 1-6-6Z" fill="#fff"/><rect x="34" y="14" width="32" height="10" rx="4" fill="#fff" opacity=".8"/>',
-  mask:'<rect x="26" y="16" width="48" height="68" rx="12" fill="#fff"/><circle cx="41" cy="42" r="5" fill="#ffe5ec"/><circle cx="59" cy="42" r="5" fill="#ffe5ec"/><path d="M40 64 q10 8 20 0" stroke="#ffb3c6" stroke-width="4" fill="none" stroke-linecap="round"/>',
-  pencil:'<rect x="44" y="26" width="12" height="52" rx="6" transform="rotate(18 50 52)" fill="#fff"/><path d="M64 16 l6 12 -12 2Z" fill="#fff" opacity=".85"/>'
-};
+// 商品視覺：真實照片（Pexels 免費圖庫，經 K-Beauty 品牌化處理，見 images/SOURCES.md）
 const visual = (p, cls = "card-visual") =>
-  `<div class="${cls}" style="background:linear-gradient(140deg,hsl(${p.hue} 90% 88%),hsl(${p.hue} 85% 68%))" role="img" aria-label="${p.name} 示意插圖">
-     <svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[p.icon] || ICONS.drop}</svg>
+  `<div class="${cls}">
+     <img src="${esc(p.image || "")}" alt="${esc(p.name)} 商品照片" loading="lazy" onerror="this.classList.add('img-missing')">
      ${p.hot && cls === "card-visual" ? '<span class="hot-badge">人氣</span>' : ""}
-     ${cls === "card-visual" ? `<button class="fav-btn" data-fav="${p.id}" aria-label="${favorites.includes(p.id) ? "取消收藏" : "收藏"} ${p.name}" aria-pressed="${favorites.includes(p.id)}">${favorites.includes(p.id) ? "❤️" : "🤍"}</button>` : ""}
+     ${cls === "card-visual" ? `<button class="fav-btn" data-fav="${p.id}" aria-label="${favorites.includes(p.id) ? "取消收藏" : "收藏"} ${esc(p.name)}" aria-pressed="${favorites.includes(p.id)}">${favorites.includes(p.id) ? "❤️" : "🤍"}</button>` : ""}
    </div>`;
 const stars = (r) => "★".repeat(Math.round(r)) + ` ${r.toFixed(1)}`;
 
@@ -46,7 +34,7 @@ function filtered() {
   let list = PRODUCTS.filter((p) =>
     (state.cat === "全部" || p.cat === state.cat) &&
     p.price <= state.maxPrice &&
-    (p.name + p.cat + p.brand + p.tags.join(" ")).toLowerCase().includes(state.q.toLowerCase()));
+    (p.name + p.cat + p.brand + (p.tags||[]).join(" ")).toLowerCase().includes(state.q.toLowerCase()));
   if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price);
   else if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
   else if (state.sort === "rating") list.sort((a, b) => b.rating - a.rating);
@@ -60,9 +48,9 @@ function renderProducts() {
   $("#productGrid").innerHTML = list.map((p) => `
     <article class="card">${visual(p)}
       <div class="card-body">
-        <span class="card-cat">${p.cat} · ${p.brand}</span><h3>${p.name}</h3>
-        <p class="feature">${p.feature}</p>
-        <div class="tag-row">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+        <span class="card-cat">${esc(p.cat)} · ${esc(p.brand)}</span><h3>${esc(p.name)}</h3>
+        <p class="feature">${esc(p.feature)}</p>
+        <div class="tag-row">${(p.tags||[]).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <div class="card-meta"><span class="price">${money(p.price)}</span><span class="rating" aria-label="評分 ${p.rating} 分，共 ${p.reviews} 則評價">${stars(p.rating)} (${p.reviews})</span></div>
         <div class="card-actions">
           <button class="btn btn-ghost" data-detail="${p.id}">看詳情</button>
@@ -74,16 +62,16 @@ function renderLists() {
   $("#favCount").textContent = favorites.length ? `（${favorites.length} 件）` : "";
   $("#favEmpty").hidden = favorites.length > 0;
   $("#favList").innerHTML = favorites.map((id) => { const p = byId(id); return p ?
-    `<li><span class="grow"><strong>${p.name}</strong><br><small>${p.cat} · ${money(p.price)}</small></span>
-     <button data-add="${p.id}">加入購物車</button><button data-fav="${p.id}" aria-label="移除收藏 ${p.name}">移除</button></li>` : ""; }).join("");
+    `<li><span class="grow"><strong>${esc(p.name)}</strong><br><small>${esc(p.cat)} · ${money(p.price)}</small></span>
+     <button data-add="${p.id}">加入購物車</button><button data-fav="${p.id}" aria-label="移除收藏 ${esc(p.name)}">移除</button></li>` : ""; }).join("");
   const ids = Object.keys(cart).map(Number).filter((id) => byId(id) && cart[id] > 0);
   $("#cartEmpty").hidden = ids.length > 0;
   let total = 0, count = 0;
   $("#cartList").innerHTML = ids.map((id) => { const p = byId(id); total += p.price * cart[id]; count += cart[id]; return `
-    <li><span class="grow"><strong>${p.name}</strong><br><small>${money(p.price)} × ${cart[id]} = ${money(p.price * cart[id])}</small></span>
-    <button class="qty-btn" data-dec="${id}" aria-label="減少 ${p.name} 數量">−</button>
-    <button class="qty-btn" data-inc="${id}" aria-label="增加 ${p.name} 數量">＋</button>
-    <button data-remove="${id}" aria-label="移除 ${p.name}">移除</button></li>`; }).join("");
+    <li><span class="grow"><strong>${esc(p.name)}</strong><br><small>${money(p.price)} × ${cart[id]} = ${money(p.price * cart[id])}</small></span>
+    <button class="qty-btn" data-dec="${id}" aria-label="減少 ${esc(p.name)} 數量">−</button>
+    <button class="qty-btn" data-inc="${id}" aria-label="增加 ${esc(p.name)} 數量">＋</button>
+    <button data-remove="${id}" aria-label="移除 ${esc(p.name)}">移除</button></li>`; }).join("");
   $("#cartTotal").textContent = money(total);
   $("#cartBadge").textContent = count;
   const budget = Math.max(0, Number($("#budgetInput").value) || 0);
@@ -96,12 +84,12 @@ function renderLists() {
 }
 function openModal(p) {
   $("#modalBody").innerHTML = `${visual(p, "modal-visual")}
-    <span class="card-cat">${p.cat} · ${p.brand}</span>
-    <h2 id="modalTitle">${p.name}</h2>
+    <span class="card-cat">${esc(p.cat)} · ${esc(p.brand)}</span>
+    <h2 id="modalTitle">${esc(p.name)}</h2>
     <p class="rating">${stars(p.rating)}（${p.reviews} 則評價）</p>
-    <p>${p.feature}</p>
-    <div class="tag-row">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
-    <p><strong>選購／使用提醒：</strong>${p.tip}</p>
+    <p>${esc(p.feature)}</p>
+    <div class="tag-row">${(p.tags||[]).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <p><strong>選購／使用提醒：</strong>${esc(p.tip)}</p>
     <p class="price">${money(p.price)} <small style="color:var(--muted);font-size:.8rem">展示參考價</small></p>
     <div class="card-actions">
       <button class="btn btn-ghost" data-fav="${p.id}">${favorites.includes(p.id) ? "❤️ 已收藏" : "🤍 加入收藏"}</button>
@@ -145,14 +133,14 @@ $("#quizForm").addEventListener("submit", (e) => {
   const f = new FormData(e.target);
   const skin = f.get("skin"), mood = f.get("mood"), focus = f.get("focus"), budget = Number(f.get("budget"));
   const scored = PRODUCTS.map((p) => ({ p, s:
-    (p.cat === focus ? 3 : 0) + (p.tags.includes(skin) ? 2 : 0) + (p.tags.includes(mood) ? 2 : 0) +
+    (p.cat === focus ? 3 : 0) + ((p.tags||[]).includes(skin) ? 2 : 0) + ((p.tags||[]).includes(mood) ? 2 : 0) +
     (p.price <= budget ? 1 : -2) + p.rating / 10 }))
     .sort((a, b) => b.s - a.s).slice(0, 3);
   $("#quizResult").innerHTML = `<h3>✨ 你的美妝推薦</h3>
     <p>依你的膚質（${skin}）、喜歡的妝感（${mood}）與想加強的「${focus}」，推薦先從 <strong>${focus}</strong> 分類開始，並留意標有「${skin}」的商品：</p>
     <div class="rec-grid">${scored.map(({ p }) => `
       <article class="card">${visual(p)}<div class="card-body">
-        <span class="card-cat">${p.cat}</span><h3>${p.name}</h3>
+        <span class="card-cat">${esc(p.cat)}</span><h3>${esc(p.name)}</h3>
         <div class="card-meta"><span class="price">${money(p.price)}</span><span class="rating">${stars(p.rating)}</span></div>
         <div class="card-actions"><button class="btn btn-primary" data-add="${p.id}">加入清單</button></div>
       </div></article>`).join("")}</div>`;
@@ -226,4 +214,17 @@ document.querySelectorAll("[data-count]").forEach((el) => {
   tick();
 });
 $("#year").textContent = new Date().getFullYear();
-renderChips(); renderProducts(); renderLists(); renderRoutine("am");
+renderChips(); renderRoutine("am");
+$("#resultCount").textContent = "商品載入中…";
+fetch("products.json", { cache: "no-cache" })
+  .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then((data) => {
+    PRODUCTS = Array.isArray(data) ? data : [];
+    const stat = document.querySelector("[data-count]"); if (stat) stat.textContent = PRODUCTS.length;
+    renderProducts(); renderLists();
+  })
+  .catch(() => {
+    $("#resultCount").textContent = "⚠️ 商品資料載入失敗，請重新整理頁面；若是直接開啟檔案，請改用本機伺服器或線上網址開啟。";
+    $("#productEmpty").hidden = false;
+    $("#productEmpty").textContent = "商品資料（products.json）載入失敗。";
+  });

@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>K-Beauty｜韓國美妝指南 — 商品、品牌、保養與上妝教學</title>
-<meta name="description" content="K-Beauty 韓國美妝指南完整版：18 件人氣美妝商品、6 大品牌小百科、保養與上妝指南、膚質小測驗、收藏與購物車。期末作業展示網站，價格為參考展示價。">
+<meta name="description" content="K-Beauty 韓國美妝指南完整版：18 件人氣美妝商品（真實商品照片）、6 大品牌小百科、保養與上妝指南、膚質小測驗、收藏與購物車。期末作業展示網站，價格為參考展示價。">
 <meta name="keywords" content="K-Beauty,韓國美妝,氣墊粉餅,唇釉,眼影,保養,防曬,rom&nd,3CE,LANEIGE">
 <meta property="og:type" content="website">
 <meta property="og:title" content="K-Beauty｜韓國美妝指南">
 <meta property="og:description" content="Find Your Beauty Mood — 商品探索、品牌小百科、美妝指南與膚質小測驗一次看。">
 <meta property="og:locale" content="zh_TW">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ff8fab'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#products">跳到商品區</a>
@@ -24,6 +24,7 @@
       <a href="#guides">美妝指南</a><a href="#brands">品牌小百科</a><a href="#faq">常見問題</a><a href="#about">關於我們</a>
     </nav>
     <div class="nav-actions">
+      <a class="admin-entry nav-admin" href="admin.html">🔐 管理後台</a>
       <button class="icon-btn" id="themeToggle" aria-label="切換深色模式" title="深色／淺色模式">🌙</button>
       <a class="icon-btn badge-btn" href="#myList" aria-label="查看收藏與購物車">🧺<span class="badge" id="cartBadge">0</span></a>
     </div>
@@ -43,17 +44,8 @@
       </div>
       <div class="keyword-row" aria-label="熱門關鍵字"><span>熱門：</span><span id="keywordChips"></span></div>
     </div>
-    <div class="hero-visual" role="img" aria-label="粉色系韓系美妝產品插圖：氣墊粉餅、唇釉與眼影盤">
-      <svg viewBox="0 0 420 360" aria-hidden="true">
-        <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6e0"/><stop offset="1" stop-color="#ff8fab"/></linearGradient></defs>
-        <circle cx="210" cy="180" r="155" fill="url(#hg)" opacity=".55"/>
-        <circle cx="90" cy="80" r="26" fill="#fff" opacity=".7"/><circle cx="345" cy="70" r="18" fill="#fff" opacity=".7"/><circle cx="360" cy="285" r="30" fill="#fff" opacity=".55"/>
-        <ellipse cx="160" cy="245" rx="82" ry="30" fill="#e75480"/><ellipse cx="160" cy="232" rx="82" ry="30" fill="#ffb3c6"/><ellipse cx="160" cy="230" rx="58" ry="20" fill="#fff0f3"/>
-        <rect x="262" y="120" width="42" height="130" rx="14" fill="#ff4d6d"/><rect x="274" y="82" width="18" height="46" rx="6" fill="#590d22"/><rect x="262" y="168" width="42" height="16" fill="#fff" opacity=".75"/>
-        <rect x="70" y="105" width="120" height="78" rx="14" fill="#fff"/><circle cx="102" cy="144" r="20" fill="#e8c39e"/><circle cx="145" cy="144" r="20" fill="#c68b59"/><circle cx="102" cy="144" r="20" fill="none"/><rect x="70" y="105" width="120" height="18" rx="9" fill="#ffb3c6"/>
-        <path d="M320 260 q14 -26 30 0 q-15 20 -30 0" fill="#ff8fab"/><path d="M55 300 q12 -22 26 0 q-13 17 -26 0" fill="#ff8fab"/>
-        <text x="210" y="338" text-anchor="middle" font-size="19" fill="#a4133c" font-weight="bold" letter-spacing="3">GLOW · MOOD · BEAUTY</text>
-      </svg>
+    <div class="hero-visual">
+      <img src="images/hero.jpg" alt="K-Beauty 韓國美妝指南品牌主圖：唇釉、眼影盤、面膜與氣墊粉餅真實照片拼圖" width="1200" height="900">
     </div>
   </div>
   <div class="container stats" aria-label="網站統計">
@@ -167,7 +159,9 @@
       <ul>
         <li><strong>架構：</strong>單頁式網站，依序為 Hero → 商品探索 → 收藏/購物車 → 膚質測驗 → 保養步驟 → 美妝指南 → 品牌小百科 → FAQ → 關於我們 → 聯絡表單。</li>
         <li><strong>互動：</strong>搜尋、分類篩選、價格區間與排序、商品詳情彈窗、收藏與購物車（localStorage 保存）、預算提醒、測驗推薦、步驟切換、FAQ 手風琴、表單驗證、深色模式。</li>
-        <li><strong>技術：</strong>HTML5 語意標籤、CSS 響應式排版（RWD）、原生 JavaScript，資料與程式分離（data.js / app.js），無需後端即可部署。</li>
+        <li><strong>真實圖片：</strong>18 件商品皆使用真實照片（Pexels 免費圖庫），經裁切並加上 K-Beauty 品牌色帶與分類標籤，統一成我們品牌的商品圖；來源記錄於 images/SOURCES.md。</li>
+        <li><strong>後台管理：</strong>商品資料存放在 products.json，可由儀表板後台（admin.html）新增／編輯／刪除商品，登入後儲存會寫回 GitHub，前台重新整理即更新。</li>
+        <li><strong>技術：</strong>HTML5 語意標籤、CSS 響應式排版（RWD）、原生 JavaScript，資料與程式分離（products.json 商品資料、data.js 內容資料、app.js 前台邏輯、admin.js 後台邏輯），無需後端即可部署。</li>
       </ul>
     </div>
   </div>
@@ -194,6 +188,10 @@
     <nav aria-label="頁尾分類連結"><h3>商品分類</h3><span id="footerCats"></span></nav>
     <div><h3>聯絡資訊</h3><p>期末專題小組<br>Email：kbeauty@example.com<br>學校／課程：（請填入）</p></div>
   </div>
+  <div class="container" style="text-align:center;padding-bottom:26px">
+    <a class="admin-entry footer-admin" href="admin.html">🔐 管理後台登入</a>
+    <p class="photo-credit">商品照片來源：Pexels 免費圖庫（經 K-Beauty 品牌化裁切與色帶處理），詳細來源見 images/SOURCES.md</p>
+  </div>
   <p class="copyright">© <span id="year"></span> K-Beauty 韓國美妝指南 · 期末作業展示網站 · 本站不販售商品、不宣稱任何療效</p>
 </footer>
 
@@ -203,9 +201,10 @@
     <div id="modalBody"></div>
   </div>
 </div>
+<a class="admin-entry admin-float" href="admin.html">🔐 管理後台</a>
 <button id="backTop" aria-label="回到頂部" hidden>↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

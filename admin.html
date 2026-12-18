@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>K-Beauty 管理後台｜儀表板</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ff8fab'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=3">
+<style>
+.admin-wrap{max-width:1180px;margin:0 auto;padding:24px 20px 70px}
+.admin-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:18px}
+.admin-top h1{font-size:clamp(1.6rem,3.5vw,2.3rem);margin:0}
+.admin-top .spacer{flex:1}
+.warn{background:#fff3cd;border:2px solid #e0a800;color:#664d03;border-radius:14px;padding:14px 18px;font-weight:700;margin-bottom:18px}
+[data-theme="dark"] .warn{background:#3a2f10;color:#ffe08a}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);text-align:center}
+.stat-card strong{display:block;font-size:1.9rem;color:var(--pink-dark)}
+.stat-card span{color:var(--muted);font-weight:700;font-size:.9rem}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+.bar-row{display:grid;grid-template-columns:88px 1fr 64px;gap:10px;align-items:center;margin:9px 0;font-size:.92rem}
+.bar-track{background:var(--alt);border:1px solid var(--border);border-radius:99px;height:18px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#ff8fab,#c9184a);border-radius:99px;min-width:2px}
+.hot-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.hot-list li{display:flex;gap:12px;align-items:center;border:1px solid var(--border);border-radius:12px;padding:8px 12px}
+.hot-list img{width:56px;height:42px;object-fit:cover;border-radius:8px}
+.hot-list .grow{flex:1}
+.login-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-bottom:20px}
+.login-grid ol{margin:8px 0;padding-left:22px;color:var(--muted)}
+.admin-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}
+.admin-toolbar label{font-weight:700;font-size:.9rem;display:flex;flex-direction:column;gap:6px}
+.admin-toolbar .search-box{flex:1;min-width:220px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:820px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+th{background:var(--alt);font-size:.88rem}
+td img{width:72px;height:54px;object-fit:cover;border-radius:9px;display:block}
+.pill{display:inline-block;border-radius:99px;padding:2px 11px;font-size:.78rem;font-weight:800}
+.pill-ok{background:#d3f9d8;color:#1a7f37}.pill-low{background:#fff3cd;color:#946200}.pill-out{background:#ffe3e3;color:#c92a2a}.pill-hot{background:#ffe0eb;color:#c9184a}
+.row-btn{border:1px solid var(--border);background:var(--alt);border-radius:9px;padding:5px 12px;cursor:pointer;color:var(--text);font-weight:700;margin-right:6px}
+.row-btn[disabled]{opacity:.45;cursor:not-allowed}
+.row-btn.danger{color:#c92a2a}
+.status-msg{font-weight:700;margin:12px 0;min-height:1.5em}
+.edit-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.edit-form label{font-weight:700;font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.edit-form .full{grid-column:1/-1}
+.edit-form .check{flex-direction:row;align-items:center;gap:8px}
+.edit-form input[type=checkbox]{width:auto;accent-color:var(--pink-dark)}
+#editPreview{width:100%;max-height:220px;object-fit:cover;border-radius:14px;border:1px solid var(--border)}
+.dirty-dot{color:#e63946;font-weight:900}
+@media(max-width:860px){.dash-grid,.login-grid{grid-template-columns:1fr}.edit-form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="index.html" aria-label="回到 K-Beauty 前台"><span class="logo-mark" aria-hidden="true">K</span> K-Beauty<span class="logo-sub">管理後台</span></a>
+    <div class="nav-actions" style="margin-left:auto">
+      <a class="icon-btn" href="index.html">← 回到前台</a>
+      <button class="icon-btn" id="themeToggle" aria-label="切換深色模式">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="admin-wrap">
+  <div class="admin-top">
+    <h1>📊 商品管理儀表板</h1>
+    <span class="spacer"></span>
+    <span id="loginState" class="pill pill-low">唯讀預覽（未登入）</span>
+    <button class="btn btn-ghost" id="logoutBtn" hidden>登出</button>
+  </div>
+
+  <p class="warn">⚠️ 安全警告：GitHub token 是鑰匙，<strong>不要截圖、不要傳給任何人（包括 Muse）</strong>，只能貼在這個後台頁面。別人看得到後台入口與登入頁，但沒有你的 token 就不能編輯或儲存。</p>
+
+  <section class="login-grid" id="loginSection">
+    <div class="panel">
+      <h2>🔐 登入後台</h2>
+      <p>貼上只授權 <strong>k-beauty-final</strong> repo、Contents 讀寫的 GitHub fine-grained token。token 只存在這台裝置的瀏覽器（localStorage），登出即清除；共用電腦請勿登入。</p>
+      <label style="font-weight:700">GitHub Token
+        <input id="tokenInput" type="password" autocomplete="off" placeholder="github_pat_…（貼在這裡，不要傳聊天室）">
+      </label>
+      <p><button class="btn btn-primary" id="loginBtn">登入並載入最新商品</button></p>
+      <p class="status-msg" id="loginMsg" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <h3>第一次使用？建立 token 步驟摘要</h3>
+      <ol>
+        <li>登入 GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token</li>
+        <li>Repository access 選 Only select repositories → 勾 <strong>k-beauty-final</strong></li>
+        <li>Permissions → Repository permissions → Contents 選 <strong>Read and write</strong></li>
+        <li>設定到期日後產生，用複製按鈕複製（只顯示一次），直接貼到左邊欄位</li>
+      </ol>
+      <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">開啟 GitHub 建立 token 頁面 ↗</a></p>
+    </div>
+  </section>
+
+  <section aria-label="統計總覽">
+    <div class="stat-grid" id="statGrid"></div>
+  </section>
+
+  <section class="dash-grid">
+    <div class="panel"><h3>分類分布</h3><div id="catChart"></div></div>
+    <div class="panel"><h3>各分類平均價格</h3><div id="priceChart"></div></div>
+    <div class="panel"><h3>價格區間分布</h3><div id="rangeChart"></div></div>
+    <div class="panel"><h3>🔥 人氣商品（依評價數）</h3><ul class="hot-list" id="hotList"></ul></div>
+  </section>
+
+  <section aria-label="商品管理">
+    <div class="admin-top">
+      <h2 style="margin:0">商品管理</h2><span class="spacer"></span>
+      <span id="dirtyHint" class="dirty-dot" hidden>● 有未儲存的修改</span>
+      <button class="btn btn-ghost" id="reloadBtn">重新載入</button>
+      <button class="btn btn-ghost" id="addBtn" disabled>＋ 新增商品</button>
+      <button class="btn btn-primary" id="saveBtn" disabled>💾 儲存到 GitHub</button>
+    </div>
+    <p id="readonlyHint" class="status-msg">目前是唯讀預覽：可以看儀表板與商品表格；新增、編輯、刪除與儲存請先在上方登入。</p>
+    <div class="admin-toolbar">
+      <label class="search-box">🔍 <input id="adminSearch" type="search" placeholder="搜尋商品名稱、分類、品牌風格…" aria-label="搜尋商品"></label>
+      <label>分類
+        <select id="adminCat" aria-label="依分類篩選"><option value="全部">全部</option></select>
+      </label>
+    </div>
+    <p class="status-msg" id="adminMsg" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>縮圖</th><th>名稱</th><th>分類</th><th>價格</th><th>評分</th><th>庫存</th><th>狀態</th><th>操作</th></tr></thead>
+        <tbody id="productRows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="editBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle" style="max-width:680px">
+    <button class="modal-close" id="editClose" aria-label="關閉編輯">✕</button>
+    <h2 id="editTitle">編輯商品</h2>
+    <form id="editForm" class="edit-form">
+      <input type="hidden" id="f-id">
+      <div class="full"><img id="editPreview" alt="商品圖片預覽"></div>
+      <label>商品名稱 *<input id="f-name" required></label>
+      <label>分類
+        <select id="f-cat"></select>
+      </label>
+      <label>品牌風格<input id="f-brand"></label>
+      <label>價格 NT$ *<input id="f-price" type="number" min="0" step="1" required></label>
+      <label>評分（0–5）<input id="f-rating" type="number" min="0" max="5" step="0.1"></label>
+      <label>評價數<input id="f-reviews" type="number" min="0" step="1"></label>
+      <label>庫存<input id="f-stock" type="number" min="0" step="1"></label>
+      <label>圖片路徑或圖片 URL<input id="f-image" placeholder="images/product-01.jpg"></label>
+      <label class="full">標籤（用逗號分隔）<input id="f-tags" placeholder="日常妝, 顯氣色"></label>
+      <label class="full">特色說明<textarea id="f-feature" rows="2"></textarea></label>
+      <label class="full">選購／使用提醒<textarea id="f-tip" rows="2"></textarea></label>
+      <label class="check"><input id="f-hot" type="checkbox"> 人氣商品（顯示人氣徽章）</label>
+      <label class="check"><input id="f-featured" type="checkbox"> 精選商品</label>
+      <p class="form-error full" id="editError" aria-live="polite"></p>
+      <div class="full" style="display:flex;gap:10px;justify-content:flex-end">
+        <button type="button" class="btn btn-ghost" id="editCancel">取消</button>
+        <button type="submit" class="btn btn-primary">套用修改（記得按儲存）</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="data.js?v=3"></script>
+<script src="admin.js?v=3"></script>
+</body>
+</html>
