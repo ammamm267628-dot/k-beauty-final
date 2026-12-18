@@ -2,8 +2,8 @@
 
 正規品牌電商網站：冷調莫蘭迪乾燥玫瑰美學（灰粉 mauve、深灰玫瑰木、冷香檳點綴），18 件嚴選彩妝與保養單品、精品感商品圖與專屬 Logo、購物車與結帳流程、膚質測驗、美妝指南、品牌小百科與後台儀表板。純 HTML/CSS/JavaScript，部署於 GitHub Pages。
 
-- 前台：https://ammamm267628-dot.github.io/k-beauty-final/?v=11
-- 後台：https://ammamm267628-dot.github.io/k-beauty-final/admin.html?v=11
+- 前台：https://ammamm267628-dot.github.io/k-beauty-final/?v=12
+- 後台：https://ammamm267628-dot.github.io/k-beauty-final/admin.html?v=12
 - Repo：ammamm267628-dot/k-beauty-final（main / root）
 
 ## 檔案結構
