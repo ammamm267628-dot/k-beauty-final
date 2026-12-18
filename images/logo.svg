@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 575" role="img" aria-label="K-BEAUTY logo">
+  <title>K-BEAUTY</title>
+  <circle cx="450" cy="200" r="175" fill="none" stroke="#b8a88f" stroke-width="3"/>
+  <circle cx="450" cy="200" r="158" fill="none" stroke="#5f454d" stroke-opacity=".45" stroke-width="1.2"/>
+  <text x="450" y="268" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'Noto Serif TC', serif" font-size="198" fill="#5f454d">K</text>
+  <path d="M512 118 Q556 82 584 92 Q572 132 528 140 Q512 140 512 118 Z" fill="#b8a88f"/>
+  <path d="M520 142 Q552 128 574 140 Q556 164 528 158 Q518 154 520 142 Z" fill="#a97c84"/>
+  <circle cx="450" cy="328" r="6" fill="#b8a88f"/>
+  <text x="466" y="462" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="58" letter-spacing="22" fill="#5f454d">K-BEAUTY</text>
+  <line x1="285" y1="508" x2="422" y2="508" stroke="#b8a88f" stroke-width="1.6"/>
+  <line x1="478" y1="508" x2="615" y2="508" stroke="#b8a88f" stroke-width="1.6"/>
+  <circle cx="450" cy="508" r="4.5" fill="#b8a88f"/>
+</svg>
